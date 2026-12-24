@@ -1,0 +1,31 @@
+{
+  "name": "rekko-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/pages.mjs dist",
+    "build:staging": "vite build --mode staging --outDir dist-staging && node scripts/pages.mjs dist-staging staging",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "sync": "node scripts/sync-release.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/martian-mono": "^5.3.1",
+    "@solidjs/router": "^1.0.3",
+    "solid-js": "^1.9.21",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "5.9",
+    "vite": "^8.4.5",
+    "vite-plugin-solid": "^2.11.17"
+  },
+  "overrides": {
+    "parse5": "^8.1.1"
+  }
+}

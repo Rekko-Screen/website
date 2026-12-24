@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rekko Screen Recorder</title>
+    <meta name="description" content="Record your screen, your voice and yourself. When you stop, an edited copy is already on its way. Free and open source for Windows, Linux and macOS." />
+    <meta name="theme-color" content="#111113" />
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="any" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rekko Screen Recorder" />
+    <meta property="og:title" content="Rekko Screen Recorder" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image-1200x630.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!--head-->
+    <script>
+      // Le thème est posé avant le premier affichage, sans éclair blanc.
+      try {
+        var t = localStorage.getItem("rekko-theme");
+        document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Rekko needs JavaScript to show this site. Downloads: https://github.com/Rekko-Screen/rekko/releases</noscript>
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>

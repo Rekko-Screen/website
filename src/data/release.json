@@ -1,0 +1,98 @@
+{
+  "tag_name": "v0.31.0",
+  "published_at": "2026-12-22T16:13:34Z",
+  "prerelease": false,
+  "draft": false,
+  "assets": [
+    {
+      "name": "Rekko_0.31.0_linux_arm64.AppImage",
+      "size": 92589261,
+      "digest": "sha256:b718544654db0e2859c786a3f6ef72305dad0e4129f1be34c8954c7a50329615"
+    },
+    {
+      "name": "Rekko_0.31.0_linux_arm64.deb",
+      "size": 17930650,
+      "digest": "sha256:1d76cda67d60b8f9cec7b5e12993eae87fae435ab485dfda1622bd2d0840c0ca"
+    },
+    {
+      "name": "Rekko_0.31.0_linux_arm64.rpm",
+      "size": 17930650,
+      "digest": "sha256:9cfa0ab6f221ee8b96dd1f2e795e9d4b2dbf87702b2b9fc4ee07946acfd2b40d"
+    },
+    {
+      "name": "Rekko_0.31.0_linux_arm64_portable.tar.gz",
+      "size": 16986931,
+      "digest": "sha256:e75de461fcb0a2827c7b847e557eadf7b4258a6b0316923c781c2da4bb2655bd"
+    },
+    {
+      "name": "Rekko_0.31.0_linux_x64.AppImage",
+      "size": 95315558,
+      "digest": "sha256:3d191d6b6c10d83eef8036d3cb92b2f8abcf6ab8fb625d5fa4478d87924de15d"
+    },
+    {
+      "name": "Rekko_0.31.0_linux_x64.deb",
+      "size": 18559795,
+      "digest": "sha256:67f882241c910673b59db4074c5049bc4396aab519c2b2f6ca2b30407445a6ea"
+    },
+    {
+      "name": "Rekko_0.31.0_linux_x64.rpm",
+      "size": 18559795,
+      "digest": "sha256:8fed05a07547e8f8f466565a5173bdbed00544d5fdae6562b181a3b1c36602ce"
+    },
+    {
+      "name": "Rekko_0.31.0_linux_x64_portable.tar.gz",
+      "size": 17930650,
+      "digest": "sha256:1b0b4dcfe93afc88378abda3ea3fa7e516f224d49379b02b9409f4cb43d53d43"
+    },
+    {
+      "name": "Rekko_0.31.0_macos_universal.dmg",
+      "size": 27472691,
+      "digest": "sha256:6933de4b747e5bc24a90b59bf8a32237cd11c836f1f779017bfa81902babb098"
+    },
+    {
+      "name": "Rekko_0.31.0_x64.msi",
+      "size": 11639194,
+      "digest": "sha256:4d9c2eae82046fecf9500434bfea76005019eef23799d818db46e580f36ece02"
+    },
+    {
+      "name": "Rekko_0.31.0_x64_portable.zip",
+      "size": 11744051,
+      "digest": "sha256:2ba4733fa9b42955157e9dcb313945887e77d876b9e1f6f7db64f6f20bdf2bd2"
+    },
+    {
+      "name": "Rekko_0.31.0_x64_Setup.exe",
+      "size": 8074035,
+      "digest": "sha256:dd548495ec9ddd9a8c24363ff4103b750a652d341117a661ebc33945f9a37f01"
+    },
+    {
+      "name": "Rekko_0.31.0_x86.msi",
+      "size": 10150216,
+      "digest": "sha256:a2beff4435aed94640898de7eaec9529678d147781f970b3838fa574558adadf"
+    },
+    {
+      "name": "Rekko_0.31.0_x86_portable.zip",
+      "size": 10013901,
+      "digest": "sha256:3d8f83f60a45e6e772d6c16a8cf2d5db72f86d58ce26cd27387c43afa1e06457"
+    },
+    {
+      "name": "Rekko_0.31.0_x86_Setup.exe",
+      "size": 7109345,
+      "digest": "sha256:22f814440e0be53212094da7d79df5430c3d4823ec5953ba75a4059a3eb40b72"
+    },
+    {
+      "name": "Rekko_Windows_0.31.0_arm64.msi",
+      "size": 10695475,
+      "digest": "sha256:b5c775fefaa63bbd6893aac067ce6a8c75424fabf0f2cdcaf34639a089b81ef2"
+    },
+    {
+      "name": "Rekko_Windows_0.31.0_arm64_portable.zip",
+      "size": 10800333,
+      "digest": "sha256:66e52d06b73b036c2779f96a9db4de7f3e3b83a7122af0f981fc991e0fbbb2f1"
+    },
+    {
+      "name": "Rekko_Windows_0.31.0_arm64_Setup.exe",
+      "size": 6941573,
+      "digest": "sha256:7f9bac8dc5be743d0b4a1666f43338dab5eaca4cb8a68de8f5d05ccd41fc919d"
+    }
+  ]
+}
