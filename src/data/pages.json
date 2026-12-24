@@ -1,0 +1,82 @@
+{
+  "/": {
+    "title": [
+      "Rekko : enregistrez votre écran, partagez une vidéo prête",
+      "Rekko: record your screen, share a video that's ready"
+    ],
+    "description": [
+      "Rekko enregistre votre écran, votre voix et vous. Quand vous arrêtez, une copie déjà montée est en route. Gratuit et open source pour Windows, Linux et macOS.",
+      "Rekko records your screen, your voice and you. When you stop, an edited copy is already on its way. Free and open source for Windows, Linux and macOS."
+    ]
+  },
+  "/features": {
+    "title": [
+      "Fonctionnalités de Rekko",
+      "Rekko features"
+    ],
+    "description": [
+      "Écran, son, caméra, dessin, notes, bibliothèque et réglages : essayez chaque fonction de Rekko dans la page.",
+      "Screen, sound, camera, drawing, notes, library and settings: try each Rekko feature in the page."
+    ]
+  },
+  "/edited-copy": {
+    "title": [
+      "La copie éditée de Rekko",
+      "Rekko's edited copy"
+    ],
+    "description": [
+      "Zoom intelligent, ondes de clic, temps morts coupés, 60 images par seconde : Rekko monte une deuxième vidéo dès que vous arrêtez.",
+      "Smart zoom, click ripples, dead time cut, 60 fps: Rekko edits a second video as soon as you stop."
+    ]
+  },
+  "/tutorials": {
+    "title": [
+      "Tutoriels Rekko",
+      "Rekko tutorials"
+    ],
+    "description": [
+      "Apprenez Rekko dans la page : une app simulée à manipuler, de vraies captures et de courts extraits vidéo.",
+      "Learn Rekko in the page: a simulated app to use, real screenshots and short video clips."
+    ]
+  },
+  "/download": {
+    "title": [
+      "Télécharger Rekko pour Windows, Linux et macOS",
+      "Download Rekko for Windows, Linux and macOS"
+    ],
+    "description": [
+      "Le bon fichier pour votre ordinateur : installateur, MSI, portable, deb, rpm, AppImage ou dmg. Gratuit et open source.",
+      "The right file for your computer: installer, MSI, portable, deb, rpm, AppImage or dmg. Free and open source."
+    ]
+  },
+  "/how-it-works": {
+    "title": [
+      "Comment fonctionne Rekko",
+      "How Rekko works"
+    ],
+    "description": [
+      "Trois couches, une app : l'interface, le cœur commun et la couche système. Le trajet de l'écran à la vidéo, et ce qui reste sur votre ordinateur.",
+      "Three layers, one app: the interface, the shared core and the system layer. The path from screen to video, and what stays on your computer."
+    ]
+  },
+  "/releases": {
+    "title": [
+      "Nouveautés de Rekko",
+      "What's new in Rekko"
+    ],
+    "description": [
+      "Toutes les versions de Rekko et ce qu'elles changent.",
+      "Every version of Rekko and what it changes."
+    ]
+  },
+  "/help": {
+    "title": [
+      "Aide de Rekko",
+      "Rekko help"
+    ],
+    "description": [
+      "Réponses courtes aux questions fréquentes et solutions quand quelque chose ne marche pas.",
+      "Short answers to common questions, and fixes when something doesn't work."
+    ]
+  }
+}
