@@ -1,5 +1,5 @@
 /* The small service behind rekkoscreen.com: picks up new builds, keeps the list of
-   Rekko releases fresh, and answers the admin page at preview.rekkoscreen.com/admin. */
+   Rekko releases fresh, and answers the admin page at staging.rekkoscreen.com/admin. */
 import { createHmac, scryptSync, timingSafeEqual } from "node:crypto";
 import { mkdir, readFile, stat, statfs } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -14,7 +14,7 @@ const env = process.env;
 const ROOT = env.SITE_ROOT ?? "/var/lib/rekko-site";
 const PORT = Number(env.PORT ?? 3270);
 const HTTPS_PORT = Number(env.HTTPS_PORT ?? 443);
-const HOSTS = { live: env.LIVE_HOST ?? "rekkoscreen.com", preview: env.PREVIEW_HOST ?? "preview.rekkoscreen.com" };
+const HOSTS = { live: env.LIVE_HOST ?? "rekkoscreen.com", preview: env.PREVIEW_HOST ?? "staging.rekkoscreen.com" };
 const SOURCE = env.BUILD_SOURCE ?? "https://github.com/Rekko-Screen/website/releases/download/site-build";
 const APP_REPO = env.APP_REPO ?? "Rekko-Screen/rekko";
 const { ADMIN_PASSWORD_HASH: HASH, SESSION_SECRET: SECRET } = env;

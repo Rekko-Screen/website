@@ -53,7 +53,7 @@ The site opens on http://localhost:5173 and updates as you edit.
 | --- | --- |
 | `npm run dev` | Runs the site locally |
 | `npm run build` | Builds rekkoscreen.com into `dist/` |
-| `npm run build:preview` | Builds preview.rekkoscreen.com into `dist-preview/` |
+| `npm run build:preview` | Builds staging.rekkoscreen.com into `dist-preview/` |
 | `npm run check` | Checks the types |
 | `npm run check:dist` | Checks the built pages: titles, languages, links to files, sitemap, size |
 | `npm run test:server` | Tests the deployment service |
@@ -86,7 +86,7 @@ flowchart LR
   A[Pull request] --> B[Checks]
   B --> C[Merge to main]
   C --> D[Checks and build]
-  D --> E[preview.rekkoscreen.com]
+  D --> E[staging.rekkoscreen.com]
   E -->|Publish| F[rekkoscreen.com]
 ```
 

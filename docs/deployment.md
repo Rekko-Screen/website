@@ -5,9 +5,9 @@
 1. A change reaches `main`. GitHub Actions runs the checks, then builds both sites from the same
    commit ([deploy.yml](../.github/workflows/deploy.yml)).
 2. The result is attached to this repository's `site-build` release. The server looks at it every
-   minute and installs it on https://preview.rekkoscreen.com. GitHub holds no key or password for
+   minute and installs it on https://staging.rekkoscreen.com. GitHub holds no key or password for
    the server.
-3. On https://preview.rekkoscreen.com/admin, **Publish** puts that build on
+3. On https://staging.rekkoscreen.com/admin, **Publish** puts that build on
    https://rekkoscreen.com. A switch can publish new builds automatically.
 
 The server checks each build before using it: its checksum, its pages and the files they need. If
