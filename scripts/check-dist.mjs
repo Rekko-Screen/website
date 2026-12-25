@@ -5,7 +5,7 @@ import { gzipSync } from "node:zlib";
 
 const LIMIT_KB = 80; // compressed script and style needed before the first page shows
 const problems = [];
-for (const [dir, site, indexed] of [["dist", "https://rekkoscreen.com", true], ["dist-preview", "https://preview.rekkoscreen.com", false]]) {
+for (const [dir, site, indexed] of [["dist", "https://rekkoscreen.com", true], ["dist-preview", "https://staging.rekkoscreen.com", false]]) {
   const bad = (page, text) => problems.push(`${dir}${page}: ${text}`);
   const map = await readFile(join(dir, "sitemap.xml"), "utf8");
   const urls = [...map.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);

@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-const ORIGIN = "https://preview.rekkoscreen.com";
+const ORIGIN = "https://staging.rekkoscreen.com";
 const root = mkdtempSync(join(tmpdir(), "rekko-admin-"));
 let service;
 let base;

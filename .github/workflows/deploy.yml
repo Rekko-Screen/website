@@ -1,4 +1,4 @@
-# Builds the site for rekkoscreen.com and preview.rekkoscreen.com.
+# Builds the site for rekkoscreen.com and staging.rekkoscreen.com.
 # On main, the result goes to the "site-build" release. The server picks it up
 # within a minute and puts it on the preview. Going live is decided in the admin page.
 name: Build and preview

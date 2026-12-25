@@ -1,6 +1,6 @@
 # Security policy
 
-This policy covers rekkoscreen.com, preview.rekkoscreen.com and the code in this repository. For
+This policy covers rekkoscreen.com, staging.rekkoscreen.com and the code in this repository. For
 the app, see the [security policy of Rekko](https://github.com/Rekko-Screen/rekko/blob/master/SECURITY.md).
 
 Fixes are made on `main` and then published to the live site.

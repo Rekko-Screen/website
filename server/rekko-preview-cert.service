@@ -1,5 +1,5 @@
 [Unit]
-Description=Turn on preview.rekkoscreen.com once its DNS record exists
+Description=Turn on staging.rekkoscreen.com once its DNS record exists
 
 [Service]
 Type=oneshot

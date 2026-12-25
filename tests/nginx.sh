@@ -11,7 +11,7 @@ for v in live preview; do
   echo "1" > "$root/current/$v/assets/a.js"
 done
 echo '[]' > "$root/data/releases.json"
-for name in rekkoscreen-com preview-rekkoscreen-com; do
+for name in rekkoscreen-com staging-rekkoscreen-com; do
   mkdir -p "/etc/letsencrypt/live/$name"
   openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=test \
     -keyout "/etc/letsencrypt/live/$name/privkey.pem" -out "/etc/letsencrypt/live/$name/fullchain.pem" 2>/dev/null
@@ -42,7 +42,7 @@ check https://rekkoscreen.com/nope 404 "not here"
 check https://rekkoscreen.com/admin 404
 check https://www.rekkoscreen.com/help 301 "location: https://rekkoscreen.com/help"
 check http://rekkoscreen.com/help 301 "location: https://rekkoscreen.com/help"
-check https://preview.rekkoscreen.com/ 200 "preview home"
-check https://preview.rekkoscreen.com/ 200 "x-robots-tag: noindex"
-check https://preview.rekkoscreen.com/admin 502 # sent to the service, which does not run here
+check https://staging.rekkoscreen.com/ 200 "preview home"
+check https://staging.rekkoscreen.com/ 200 "x-robots-tag: noindex"
+check https://staging.rekkoscreen.com/admin 502 # sent to the service, which does not run here
 exit $fail
