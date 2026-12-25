@@ -1,0 +1,27 @@
+name: Links
+on:
+  pull_request:
+    paths: ["**.md", ".github/workflows/links.yml"]
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    name: Links in documents and code
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          # The preview may be closed to visitors, and the advisory form asks to sign in.
+          args: >-
+            --no-progress --max-retries 3 --timeout 20 --accept 200..=299,429
+            --exclude '^https?://(localhost|preview\.rekkoscreen\.com)'
+            --exclude 'security/advisories/new'
+            './*.md' './docs/*.md'
+          fail: true

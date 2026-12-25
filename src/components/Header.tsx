@@ -60,7 +60,7 @@ export default function Header() {
         <button type="button" class="tool sound" aria-pressed={soundOn()} onClick={toggleSound} title={soundOn() ? l("Couper le son", "Mute") : l("Activer le son", "Sound on")} aria-label={soundOn() ? l("Couper le son", "Mute") : l("Activer le son", "Sound on")}>
           <span class="eq" aria-hidden="true"><b /><b /><b /><b /><b /></span>
         </button>
-        <button type="button" class="tool lang" onClick={switchLang} title={l("Switch to English", "Passer en français")} aria-label={l("Switch to English", "Passer en français")}>
+        <button type="button" class="tool lang" onClick={switchLang} title={l("Switch to English", "Passer en français")} aria-label={l("FR/EN, switch to English", "FR/EN, passer en français")}>
           <span classList={{ on: lang() === "fr" }}>FR</span><i>/</i><span classList={{ on: lang() === "en" }}>EN</span>
         </button>
         <button type="button" class="tool" onClick={() => { toggleTheme(); hit("up"); }} title={theme() === "dark" ? l("Thème clair", "Light theme") : l("Thème sombre", "Dark theme")} aria-label={theme() === "dark" ? l("Thème clair", "Light theme") : l("Thème sombre", "Dark theme")}>

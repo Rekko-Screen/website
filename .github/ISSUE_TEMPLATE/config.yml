@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Problem with the Rekko app
+    url: https://github.com/Rekko-Screen/rekko/issues
+    about: Recording, sound, installation or updates.
+  - name: Security problem
+    url: https://github.com/Rekko-Screen/website/security/advisories/new
+    about: Report it privately to the maintainers.

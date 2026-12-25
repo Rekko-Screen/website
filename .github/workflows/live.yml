@@ -1,0 +1,18 @@
+# Looks at the real site from outside, like a visitor.
+name: Live site
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  pull_request:
+    paths: [scripts/check-live.mjs, .github/workflows/live.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    name: rekkoscreen.com
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/check-live.mjs

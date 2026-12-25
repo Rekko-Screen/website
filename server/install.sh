@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 test -s /etc/rekko-site.env || { echo "Create /etc/rekko-site.env first (see README.md)"; exit 1; }
 id rekko-site >/dev/null 2>&1 || useradd --system --home-dir /var/lib/rekko-site --shell /usr/sbin/nologin rekko-site
 mkdir -p /opt/rekko-site /var/www/letsencrypt
-for d in admin nginx; do rm -rf "/opt/rekko-site/$d"; cp -r "$d" /opt/rekko-site/; done
+for d in admin nginx; do rm -rf "/opt/rekko-site/$d"; cp -R "$d" /opt/rekko-site/; done
 install -m 644 index.mjs deploy.mjs /opt/rekko-site/
 install -m 755 enable-preview.sh /opt/rekko-site/
 chown -R root:root /opt/rekko-site

@@ -5,7 +5,6 @@ name: Build and preview
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
     inputs:
       ref:
@@ -14,17 +13,23 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: site-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: site
 jobs:
+  checks:
+    name: Checks
+    if: github.event_name == 'push' # an older commit chosen by hand was checked in its time
+    uses: ./.github/workflows/ci.yml
   build:
+    name: Build
+    needs: checks
+    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref || github.sha }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -33,10 +38,10 @@ jobs:
         run: npm run sync || echo "::warning::GitHub did not answer, using the saved release data"
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Check and build
+      - name: Build both sites
         run: |
           pids=()
-          for s in check test:server build build:preview; do
+          for s in build build:preview; do
             npm run "$s" > "/tmp/${s/:/-}.log" 2>&1 & pids+=("$!:$s")
           done
           fail=0
@@ -45,6 +50,7 @@ jobs:
           done
           for f in /tmp/*.log; do echo "== $f"; cat "$f"; done
           exit $fail
+      - run: npm run check:dist --if-present
       - name: Pack
         run: |
           sha=$(git rev-parse HEAD)
@@ -58,13 +64,14 @@ jobs:
           tar -C out --owner=0 --group=0 -czf pack/site.tar.gz live preview
           jq --arg s "$(sha256sum pack/site.tar.gz | cut -d' ' -f1)" '. + {sha256:$s}' meta.json > pack/build.json
           cat pack/build.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: site
           path: pack
           retention-days: 7
   hand-over:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    name: Hand over to the preview
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/main' }}
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -74,7 +81,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: site
           path: pack
