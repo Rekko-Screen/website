@@ -1,15 +1,19 @@
 {
   "name": "rekko-site",
   "private": true,
+  "license": "AGPL-3.0-only",
+  "homepage": "https://rekkoscreen.com",
+  "repository": "github:Rekko-Screen/website",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/pages.mjs dist",
-    "build:staging": "vite build --mode staging --outDir dist-staging && node scripts/pages.mjs dist-staging staging",
+    "build:preview": "vite build --mode preview --outDir dist-preview && node scripts/pages.mjs dist-preview preview",
     "preview": "vite preview",
     "check": "tsc --noEmit",
-    "sync": "node scripts/sync-release.mjs"
+    "sync": "node scripts/sync-release.mjs",
+    "test:server": "node --test server/deploy.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

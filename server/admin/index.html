@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Rekko website admin</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <noscript>This page needs JavaScript.</noscript>
+    <main id="sign-in" class="narrow" hidden>
+      <img src="/logo/rekko-symbol.svg" alt="" width="44" height="44" />
+      <h1>Rekko website admin</h1>
+      <form id="form">
+        <input type="text" name="username" value="admin" autocomplete="username" hidden />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <p class="error" id="sign-in-error" role="alert"></p>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+    </main>
+    <div id="app" hidden>
+      <header>
+        <img src="/logo/rekko-symbol.svg" alt="" width="28" height="28" />
+        <h1>Rekko website admin</h1>
+        <button type="button" id="sign-out" class="plain">Sign out</button>
+      </header>
+      <main>
+        <p id="message" role="status"></p>
+        <section class="sites" aria-label="The two sites">
+          <article id="preview"></article>
+          <article id="live"></article>
+        </section>
+        <section class="publish">
+          <div>
+            <p id="publish-text"></p>
+            <label class="switch"><input type="checkbox" id="auto" /> <span>Publish new builds automatically once the preview works</span></label>
+          </div>
+          <button type="button" class="primary" id="publish">Publish to rekkoscreen.com</button>
+        </section>
+        <section>
+          <h2>Checks</h2>
+          <ul id="checks" class="rows"><li>Checking…</li></ul>
+        </section>
+        <section>
+          <h2>Fixes</h2>
+          <ul class="rows fixes">
+            <li><div><b>A change does not show up</b><p>Look for a new build now. This happens on its own every minute.</p></div><button type="button" data-do="check">Check now</button></li>
+            <li><div><b>The preview looks broken</b><p>Download the latest build again and reinstall it on the preview.</p></div><button type="button" data-do="reinstall">Reinstall</button></li>
+            <li><div><b>The download page offers an old version</b><p>Read the Rekko releases on GitHub again.</p></div><button type="button" data-do="releases">Refresh releases</button></li>
+            <li><div><b>A published change was a mistake</b><p>On GitHub, choose Run workflow and enter an older commit. It comes to the preview, then you publish it.</p></div><a href="https://github.com/Rekko-Screen/website/actions/workflows/deploy.yml" target="_blank" rel="noopener">Build an older commit</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Builds on GitHub</h2>
+          <ul id="runs" class="rows"><li>Loading…</li></ul>
+        </section>
+        <section>
+          <h2>History</h2>
+          <ol id="log" class="rows"></ol>
+        </section>
+      </main>
+    </div>
+    <script src="/admin/admin.js" type="module"></script>
+  </body>
+</html>

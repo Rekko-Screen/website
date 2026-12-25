@@ -42,6 +42,20 @@ function shape(r: ApiRelease): Release {
 export const FALLBACK: Release = shape(baked as ApiRelease);
 export type Notes = { version: string; date: string; body: string; prerelease: boolean };
 
+/** Notre serveur garde une copie à jour de la liste de GitHub, qui limite le nombre de demandes par visiteur. */
+async function ownCopy(): Promise<ApiRelease[]> {
+  const r = await fetch("/data/releases.json");
+  if (!r.ok) throw new Error(String(r.status));
+  const list = (await r.json()) as ApiRelease[];
+  if (!Array.isArray(list) || !list.length) throw new Error("vide");
+  return list;
+}
+async function fromGitHub(): Promise<ApiRelease[]> {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers: { Accept: "application/vnd.github+json" } });
+  if (!r.ok) throw new Error(String(r.status));
+  return (await r.json()) as ApiRelease[];
+}
+
 let pending: Promise<ApiRelease[]> | undefined;
 /** Une seule requête par visite, gardée dix minutes. */
 function fetchReleases(): Promise<ApiRelease[]> {
@@ -53,9 +67,7 @@ function fetchReleases(): Promise<ApiRelease[]> {
     } catch {
       /* pas de cache */
     }
-    const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers: { Accept: "application/vnd.github+json" } });
-    if (!r.ok) throw new Error(String(r.status));
-    const list = ((await r.json()) as ApiRelease[]).filter((x) => !x.draft);
+    const list = (await ownCopy().catch(fromGitHub)).filter((x) => !x.draft);
     try {
       sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), list }));
     } catch {

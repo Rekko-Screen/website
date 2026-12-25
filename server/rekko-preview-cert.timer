@@ -1,0 +1,9 @@
+[Unit]
+Description=Wait for the DNS record of preview.rekkoscreen.com
+
+[Timer]
+OnActiveSec=1min
+OnUnitInactiveSec=5min
+
+[Install]
+WantedBy=timers.target

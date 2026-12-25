@@ -1,0 +1,6 @@
+[Unit]
+Description=Turn on preview.rekkoscreen.com once its DNS record exists
+
+[Service]
+Type=oneshot
+ExecStart=/opt/rekko-site/enable-preview.sh

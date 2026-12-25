@@ -24,6 +24,19 @@ const routes: [string, Component<RouteSectionProps>][] = [
   ["/help", lazy(() => import("./pages/Help.tsx"))],
   ["*rest", lazy(() => import("./pages/NotFound.tsx"))],
 ];
+
+// Une page ouverte avant une mise en ligne demande des fichiers qui n'existent plus : on la recharge, une fois par minute au plus.
+addEventListener("vite:preloadError", (e) => {
+  try {
+    const last = Number(sessionStorage.getItem("rekko-reload") ?? 0);
+    if (Date.now() - last < 60_000) return;
+    sessionStorage.setItem("rekko-reload", String(Date.now()));
+  } catch {
+    return;
+  }
+  e.preventDefault();
+  location.reload();
+});
 const pages = () => routes.map(([path, component]) => <Route path={path} component={component} />);
 
 const hash = !!import.meta.env.VITE_HASH;

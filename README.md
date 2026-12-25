@@ -15,31 +15,35 @@ npm run dev
 | --- | --- |
 | `npm run dev` | Le site en direct sur http://localhost:5173 |
 | `npm run build` | `dist/`, pour rekkoscreen.com |
-| `npm run build:staging` | `dist-staging/`, pour staging.rekkoscreen.com |
+| `npm run build:preview` | `dist-preview/`, pour preview.rekkoscreen.com |
+| `npm run test:server` | Teste la mise en ligne |
 | `npm run preview` | Relit `dist/` en local |
 | `npm run check` | Vérifie les types |
 | `npm run sync` | Reprend la dernière version et le journal sur GitHub |
 
-## Mettre en ligne
+## Mise en ligne
 
-Les deux dossiers sont statiques. La construction écrit une vraie page HTML par adresse, en français et en anglais, plus `404.html`, `sitemap.xml` et `robots.txt`. Aucune règle de réécriture n'est nécessaire.
+1. Une modification arrive sur `main`. GitHub Actions vérifie les types, lance les tests et construit les deux sites (`.github/workflows/deploy.yml`).
+2. Le résultat est déposé dans la version `site-build` de ce dépôt. Le serveur la lit chaque minute et l'installe sur https://preview.rekkoscreen.com. Il n'y a ni clé ni mot de passe dans GitHub.
+3. Sur https://preview.rekkoscreen.com/admin, **Publish** met exactement cette construction en ligne sur https://rekkoscreen.com. Une option publie automatiquement.
 
-- **Netlify, Cloudflare Pages, Vercel** : commande `npm run build`, dossier `dist`. Pour le staging, `npm run build:staging` et `dist-staging`.
-- **Nginx** :
+Si le site ne répond pas après une publication, le serveur remet tout de suite la construction d'avant. Pour revenir plus loin en arrière : onglet Actions, Build and preview, **Run workflow** avec un ancien commit, puis Publish.
 
-```nginx
-server {
-  server_name rekkoscreen.com;
-  root /var/www/rekko/dist;
-  error_page 404 /404.html;
-  location / { try_files $uri $uri/ =404; }
-  location /assets/ { expires 1y; add_header Cache-Control "public, immutable"; }
-}
+Le serveur garde aussi une copie de la liste des versions de Rekko, relue toutes les 10 minutes (`/data/releases.json`). Une nouvelle version de l'app apparaît donc sur le site sans rien publier ici.
+
+### Le serveur
+
+`server/` contient le service (Node.js, sans dépendance), la page d'administration et les réglages de nginx. Pour l'installer ou le mettre à jour, copiez le dossier sur le serveur et lancez `install.sh` en root. La première fois, créez d'abord `/etc/rekko-site.env` :
+
+```bash
+node -e 'const c=require("crypto"),s=c.randomBytes(16);console.log("ADMIN_PASSWORD_HASH="+s.toString("hex")+":"+c.scryptSync(process.argv[1],s,64).toString("hex"));console.log("SESSION_SECRET="+c.randomBytes(32).toString("hex"))' 'le mot de passe'
 ```
+
+Une modification de `server/` ne s'installe pas toute seule : relancez `install.sh`.
 
 ## Réglages
 
-`.env` règle le site public, `.env.staging` la préproduction.
+`.env.production` règle le site public, `.env.preview` l'aperçu.
 
 | Variable | Rôle |
 | --- | --- |
@@ -47,11 +51,11 @@ server {
 | `VITE_REPO` | Dépôt GitHub des versions |
 | `VITE_CHANNEL` | `stable`, ou `beta` pour proposer la dernière bêta (et la stable s'il n'y en a pas) |
 
-En `beta`, un bandeau le signale et les moteurs de recherche sont tenus à l'écart.
+Sur l'aperçu (`beta`), un bandeau le signale et les moteurs de recherche sont tenus à l'écart.
 
 ## Téléchargements
 
-`src/data/release.ts` demande la dernière version à l'API de GitHub, lit le système, le processeur et le format dans le nom de chaque fichier, puis propose le bon. Si GitHub ne répond pas, le site utilise `src/data/release.json` et `src/data/changelog.json`. Lancez `npm run sync` avant une mise en ligne pour les rafraîchir.
+`src/data/release.ts` demande la dernière version à notre serveur (ou à l'API de GitHub s'il n'a pas la liste), lit le système, le processeur et le format dans le nom de chaque fichier, puis propose le bon. Si rien ne répond, le site utilise `src/data/release.json` et `src/data/changelog.json`. GitHub Actions les rafraîchit à chaque construction.
 
 ## Où trouver quoi
 
@@ -73,5 +77,5 @@ En `beta`, un bandeau le signale et les moteurs de recherche sont tenus à l'éc
 
 ## Licences
 
-Inter, Archivo et Martian Mono sont sous licence SIL OFL 1.1. Les icônes de l'interface viennent de Rekko (AGPL-3.0). Three.js et SolidJS sont sous licence MIT.
+Le code du site est sous licence AGPL-3.0. Inter, Archivo et Martian Mono sont sous licence SIL OFL 1.1. Les icônes de l'interface viennent de Rekko (AGPL-3.0). Three.js et SolidJS sont sous licence MIT.
 # rekko
