@@ -13,7 +13,9 @@
     "preview": "vite preview",
     "check": "tsc --noEmit",
     "sync": "node scripts/sync-release.mjs",
-    "test:server": "node --test server/deploy.test.mjs"
+    "check:dist": "node scripts/check-dist.mjs",
+    "test:server": "node --test server/deploy.test.mjs server/admin.test.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
@@ -24,6 +26,8 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@types/three": "^0.188.0",
     "typescript": "5.9",
     "vite": "^8.4.5",
