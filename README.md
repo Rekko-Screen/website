@@ -102,7 +102,7 @@ the live site. The details are in [docs/deployment.md](docs/deployment.md).
 | [CodeQL](.github/workflows/codeql.yml) | Pull requests, `main`, weekly | Security problems in the code and the workflows |
 | [Dependency review](.github/workflows/dependency-review.yml) | Pull requests | Vulnerable or incompatible packages |
 | [Links](.github/workflows/links.yml) | Weekly, and when documents change | Broken links in the documents and the site |
-| [Live site](.github/workflows/live.yml) | Every six hours | rekkoscreen.com, its certificate and every download |
+| [Live site](.github/workflows/live.yml) | Every six hours, and when the check changes | rekkoscreen.com, its certificate and every download |
 
 ## Contributing
 
