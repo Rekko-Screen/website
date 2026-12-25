@@ -112,7 +112,7 @@ async function checks() {
       if (JSON.parse(build.body).id !== b.id) return { name: host, ok: false, text: "Serves another build than expected" };
       return { name: host, ok: true, text: `Online with build ${b.id}` };
     } catch (e) {
-      return { name: host, ok: false, text: `No answer: ${e.message}` };
+      return { name: host, ok: false, text: /unrecognized name|EPROTO/.test(e.message) ? "Not reachable yet: its address or certificate is missing" : `No answer: ${e.message}` };
     }
   };
   const cert = async (host) => {

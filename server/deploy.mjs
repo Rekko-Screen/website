@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { createWriteStream } from "node:fs";
 import { access, mkdir, readdir, readFile, readlink, rename, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
+import { once } from "node:events";
 import { join } from "node:path";
 import { promisify } from "node:util";
 
@@ -69,7 +70,7 @@ export function createDeployer({ root, source, fetch: get = fetch, probe }) {
         size += chunk.length;
         if (size > MAX_BYTES) { out.destroy(); throw new Error("The build is too big"); }
         hash.update(chunk);
-        if (!out.write(chunk)) await new Promise((ok, no) => { out.once("drain", ok); out.once("error", no); });
+        if (!out.write(chunk)) await once(out, "drain");
       }
       out.end();
       await finished;
