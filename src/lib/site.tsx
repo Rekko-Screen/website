@@ -9,6 +9,8 @@ import { recall, store } from "./prefs.ts";
 export type Lang = "fr" | "en";
 export const REPO = import.meta.env.VITE_REPO || "Rekko-Screen/rekko";
 export const GITHUB = `https://github.com/${REPO}`;
+/** Le code de ce site. */
+export const SITE_CODE = "https://github.com/Rekko-Screen/website";
 export const BETA = import.meta.env.VITE_CHANNEL === "beta";
 /** Fichier du dossier public, quel que soit l'endroit où le site est posé. */
 export const asset = (path: string) => import.meta.env.BASE_URL + path;

@@ -1,0 +1,32 @@
+[Unit]
+Description=Rekko website: builds, releases and admin page
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+User=rekko-site
+Group=rekko-site
+EnvironmentFile=/etc/rekko-site.env
+ExecStart=/usr/bin/node /opt/rekko-site/index.mjs
+Restart=always
+RestartSec=5
+StateDirectory=rekko-site
+StateDirectoryMode=0755
+UMask=0022
+MemoryMax=256M
+CPUWeight=20
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,86 @@
+# Builds the site for rekkoscreen.com and preview.rekkoscreen.com.
+# On main, the result goes to the "site-build" release. The server picks it up
+# within a minute and puts it on the preview. Going live is decided in the admin page.
+name: Build and preview
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Commit, tag or branch to build. Use an older commit to go back."
+        default: main
+permissions:
+  contents: read
+concurrency:
+  group: site-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Latest release and changelog
+        run: npm run sync || echo "::warning::GitHub did not answer, using the saved release data"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Check and build
+        run: |
+          pids=()
+          for s in check test:server build build:preview; do
+            npm run "$s" > "/tmp/${s/:/-}.log" 2>&1 & pids+=("$!:$s")
+          done
+          fail=0
+          for p in "${pids[@]}"; do
+            wait "${p%%:*}" || { fail=1; echo "::error::npm run ${p#*:} failed"; }
+          done
+          for f in /tmp/*.log; do echo "== $f"; cat "$f"; done
+          exit $fail
+      - name: Pack
+        run: |
+          sha=$(git rev-parse HEAD)
+          mkdir -p out/live out/preview pack
+          cp -a dist/. out/live/ && cp -a dist-preview/. out/preview/
+          jq -n --arg id "${sha:0:7}-${GITHUB_RUN_NUMBER}" --arg commit "$sha" \
+            --arg message "$(git log -1 --format=%s)" --arg author "$(git log -1 --format=%an)" \
+            --arg built "$(date -u +%FT%TZ)" --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{id:$id,commit:$commit,message:$message,author:$author,built:$built,run:$run}' > meta.json
+          jq '{id}' meta.json | tee out/live/build.json > out/preview/build.json
+          tar -C out --owner=0 --group=0 -czf pack/site.tar.gz live preview
+          jq --arg s "$(sha256sum pack/site.tar.gz | cut -d' ' -f1)" '. + {sha256:$s}' meta.json > pack/build.json
+          cat pack/build.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: pack
+          retention-days: 7
+  hand-over:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: pack
+      - run: |
+          gh release view site-build >/dev/null 2>&1 || gh release create site-build --prerelease --title "Current site build" \
+            --notes "Built by GitHub Actions and read by the server of rekkoscreen.com. For the Rekko app, see https://github.com/Rekko-Screen/rekko/releases"
+          # The description goes last: the server only looks at it to find a new build.
+          gh release upload site-build pack/site.tar.gz --clobber
+          gh release upload site-build pack/build.json --clobber

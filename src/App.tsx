@@ -71,7 +71,7 @@ export default function App(props: RouteSectionProps) {
       <div class="floor" aria-hidden="true" />
       <Header />
       <Show when={BETA}>
-        <p class="staging">{l("Site de préproduction. Les téléchargements pointent vers la bêta quand il y en a une.", "Staging site. Downloads point to the beta when there is one.")}</p>
+        <p class="staging">{l("Aperçu du site. Les téléchargements pointent vers la bêta quand il y en a une.", "Site preview. Downloads point to the beta when there is one.")}</p>
       </Show>
       <main id="content" tabIndex={-1}>
         <Suspense fallback={<div class="loading" />}>{props.children}</Suspense>
