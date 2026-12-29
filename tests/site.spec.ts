@@ -43,6 +43,35 @@ test("nothing sticks out of a phone screen", async ({ page }) => {
   }
 });
 
+// Once scrolled, the header blurs what is behind it. That blur used to trap the menu inside the header: 52px high, on a locked page.
+test("the phone menu fills the screen wherever the page is scrolled", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const menu = page.locator("#menu");
+  for (const path of ["/fr/features", "/tutorials", "/releases"]) {
+    await page.goto(path);
+    await expect(page.locator("h1")).toBeVisible();
+    await page.locator("[data-sheet]").first().evaluate((sheet) => sheet.scrollIntoView());
+    await expect(page.locator(".header")).toHaveClass(/solid/);
+    await expect(page.locator(".header")).toHaveCSS("backdrop-filter", /blur/);
+    await page.locator(".burger").click();
+    expect((await menu.boundingBox())!.height, path).toBe(844);
+    await menu.locator("a[href$='/help']").click();
+    await expect(page).toHaveURL(/\/help$/);
+    await expect(menu).toHaveCount(0);
+    await expect(page.locator("html")).not.toHaveClass(/locked/);
+  }
+});
+
+test("the menu closes when the screen gets wide enough for the full navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 1366 });
+  await page.goto("/features");
+  await page.locator(".burger").click();
+  await expect(page.locator("#menu")).toBeVisible();
+  await page.setViewportSize({ width: 1366, height: 1024 });
+  await expect(page.locator("#menu")).toHaveCount(0);
+  await expect(page.locator("html")).not.toHaveClass(/locked/);
+});
+
 for (const [system, agent, file] of [
   ["Windows", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140.0 Safari/537.36", /_x64_Setup\.exe$/],
   ["macOS", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15", /_macos_universal\.dmg$/],

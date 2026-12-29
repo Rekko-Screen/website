@@ -73,8 +73,8 @@ main { display: block; outline: none; }
   .journey .scene:not(.hero):not(.dive) .scene-text::before, .hero:not(.first) .scene-text::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -34svh -13vw -34svh calc(var(--side) * -1.4); background: radial-gradient(ellipse 62% 50% at 30% 50%, color-mix(in srgb, var(--veil) 90%, transparent) 30%, transparent); }
   .hero .scene-text { position: relative; }
 }
-.is-red .nav a, .is-red .tool, .is-red .lang i, .is-red .lang .on, .is-red .rail-next, .is-red .rail-track button, .is-red .rail-time { color: #fff; }
-.is-red .rail-line { background: #ffffff66; } .is-red .rail-line b, .is-red .rail-line::after, .is-red .rail-time i { background: #fff; } .is-red .tools .cta { background: #fff; color: #b92318; }
+.is-red .nav a, .is-red .header:not(.open) .tool, .is-red .header:not(.open) .lang i, .is-red .header:not(.open) .lang .on, .is-red .rail-next, .is-red .rail-track button, .is-red .rail-time { color: #fff; }
+.is-red .rail-line { background: #ffffff66; } .is-red .rail-line b, .is-red .rail-line::after, .is-red .rail-time i { background: #fff; } .is-red .header:not(.open) .cta { background: #fff; color: #b92318; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .shout { animation: roll linear both; animation-timeline: view(); animation-range: cover 18% cover 82%; }
@@ -84,9 +84,9 @@ main { display: block; outline: none; }
 
 /* ---------- en-tête ---------- */
 .header { position: fixed; inset: 0 0 auto; z-index: 40; height: var(--head); padding: var(--safe) var(--side) 0; display: flex; align-items: center; gap: 28px; transition: background 0.25s; }
-.header.solid { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); height: calc(68px + var(--safe)); box-shadow: 0 1px 0 var(--line); }
+.header.solid { background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); height: calc(68px + var(--safe)); box-shadow: 0 1px 0 var(--line); }
 .header::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -34px; pointer-events: none; background: linear-gradient(color-mix(in srgb, var(--veil) 95%, transparent) 20%, color-mix(in srgb, var(--veil) 72%, transparent) 52%, transparent); transition: opacity 0.25s; } .header.solid::before, .is-red .header::before { opacity: 0; }
-.header.open { background: var(--bg); }
+.header.open { background: var(--bg); } .header.open::before { opacity: 0; }
 .brand { flex: none; border-radius: 8px; }
 .brand img { height: 32px; width: auto; }
 .nav { display: flex; gap: 4px; margin-inline: auto; }
@@ -107,7 +107,8 @@ main { display: block; outline: none; }
 .sound[aria-pressed="true"] b:nth-child(4) { animation-delay: -0.36s; } .sound[aria-pressed="true"] b:nth-child(5) { animation-delay: -0.57s; }
 @keyframes eq { 0% { transform: scaleY(0.2); } 60% { transform: scaleY(1); } 100% { transform: scaleY(0.5); } }
 .burger { display: none; }
-.menu { position: fixed; inset: var(--head) 0 0; background: var(--bg); padding: 12px var(--side) 40px; display: flex; flex-direction: column; overflow: auto; }
+/* Plein écran, juste sous l'en-tête, qui garde le logo et la croix au-dessus. */
+.menu { position: fixed; z-index: 39; inset: 0; background: var(--bg); padding: calc(var(--head) + 12px) var(--side) calc(40px + env(safe-area-inset-bottom, 0px)); scroll-padding-top: var(--head); display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; }
 .menu a:not(.btn) { padding: 13px 0; font-size: clamp(30px, 9vw, 44px); font-weight: 700; letter-spacing: -0.045em; line-height: 1.1; text-decoration: none; }
 .menu a[aria-current] { color: var(--accent); }
 .menu .btn { margin-top: 26px; align-self: flex-start; }
